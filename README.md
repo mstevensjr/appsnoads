@@ -16,6 +16,7 @@ no trackers, no cookies, no third-party fonts — just HTML + one CSS file.
 | `brand/` | The Apps No Ads mark and lockups, copied from `Dev\Branding\AppsNoAds` (never redraw): `mark-copper-64/128/256.png`, `lockup-wordmark.png`, `lockup-wordmark-light.png`, `tile-dark.png`. `mark-copper-64.png` is the favicon. |
 | `apps/` | App icons for the home-page cards: `sudoku-ana.png` and `sudoku-ana-pro.png` (192, the apps' own launcher icons from the Sudoku repo's `res\android\` and `res\pro\android\`, 2026-11-06), `simply-sudoku.png` (256, from `Sudoku\icon\sudoku_icon_1024.png`), `lexiflux.png` (192, `LexiFlux\docs\icon.png`), `crosswords.png` (256, from `CrossWordsANA\assets\icons\ios\icon_1024.png`), `afm.png` (128, from `AFM\AFileManagerV\AFMV_Icon.ico`). |
 | `guide.html` | User manual — "How to play Simply Sudoku" (v1.7): the start panel, today's puzzle, custom games (Pro), entering numbers, sticky numbers, notes, hints, mistakes, check-when-ready mode, pausing &amp; continue, statistics, settings, themes/board looks, landscape (Pro), privacy, rating &amp; feedback, Free vs Pro, keyboard shortcuts. Linked in the top nav as **Guide**. |
+| `tools/check-links.ps1` | **2026-11-25:** the site's only check - every store link (apps.apple.com, play.google.com, apps.microsoft.com) must be on its allowlist, the old Simply Sudoku listings only in `simple-sudoku.html`. `powershell -NoProfile -File toolseck-links.ps1`; exit 1 prints file:line. |
 | `privacy.html` | Privacy Policy — **required** by Google Play and Apple. |
 | `support.html` | Support / FAQ / contact — used as the app stores' "support URL". |
 | `terms.html` | Terms of Use. |
@@ -133,6 +134,39 @@ active a few weeks for cached pages). Three ways in:
   436 bytes). It decodes to the link above.
 
 ## Recent changes
+
+### 2026-11-25 - Honest ad wording, real rate and review links, every app link checked (Sudoku repo round 106, notes 141)
+Branch `site-review-links` (from `main` b484f0b); not pushed.
+- **The old claim is gone.** The sentence saying the apps have no advertising budget (and "without spending a cent on ads")
+  was no longer true (Apps No Ads now runs Google Ads). Before -> after, on `index.html`, `sudoku.html`, `guide.html`,
+  `philosophy.html`, `support.html` (review band and the "How can I support the apps?" answer) and `simple-sudoku.html`:
+  *"... has no ads and no advertising budget. It can't pay to appear on the app stores ..."* -> *"Apps No Ads has no ads in
+  its apps and only a small budget for advertising them, so most people find them through reviews."* "No ads" stays: it is
+  about the apps. `styles.css` comment reworded. (`privacy.html`'s "no advertising SDKs / identifiers" is about what the apps
+  contain, so it stays.) The footer's Google Ads disclosure is untouched.
+- **Rate and review buttons for both apps** in every review band (`index.html#review`, `sudoku.html#review`,
+  `support.html#review`, `guide.html`, `philosophy.html`): one row per app (Sudoku by ANA, Sudoku Pro by ANA) of four small
+  buttons - Google Play (listing), App Store for iPhone and iPad (`https://apps.apple.com/app/id<ID>?action=write-review`),
+  Mac App Store (same URL, universal purchase, labeled "Mac"), Microsoft Store (SOON, not a link). Two columns at phone width,
+  four from 760px. New CSS in `styles.css`: `.review-apps`, `.review-app-name`, `.stores-sm`. `sudoku.html#review` had no
+  buttons at all (it pointed to "the Google Play buttons above"): its sentence now says the buttons below lead to each store.
+- **Old Simply Sudoku links removed from `guide.html`, `philosophy.html`, `support.html`:** the Rate buttons
+  (`id6799698344`, `simplysudoku_v1`, "Rate Simply Sudoku" labels) now point at the new apps; `support.html` and
+  `philosophy.html` call the current app Sudoku by ANA / Sudoku Pro by ANA and link `sudoku.html#pro`; `support.html`'s
+  "Which platforms" answer no longer says store links "will appear". `guide.html` is still the old Simply Sudoku manual
+  (its body and the "Get Simply Sudoku" buttons are unchanged; `sudoku-guide.html` is the new guide).
+- **`index.html`:** the two Sudoku cards are now `<div class="app-card has-links">` (a card cannot be a link and hold links):
+  a `.card-links` row with Google Play and App Store pills, and the "Explore" / "See what's in Pro" text is the link, stretched
+  over the card (`.app-card.has-links a.more::after`). Status "Google Play" -> "Live"; platforms now name macOS and iOS.
+- **`simple-sudoku.html`** (the old app): its own Get and Rate links are unchanged; the "Bring your games along" callout
+  now gives Google Play and App Store links for Sudoku by ANA and for Sudoku Pro by ANA.
+- **New check, `tools/check-links.ps1`** (`powershell -NoProfile -File tools\check-links.ps1`, exit 1 on failure, prints
+  file:line): every apps.apple.com / play.google.com / apps.microsoft.com URL must be on its allowlist (the two apps' App Store
+  and Google Play links, with and without `?action=write-review`); the old Simply Sudoku listings are allowed only in
+  `simple-sudoku.html`; `apps.apple.com/app/id` with no number fails; comments are ignored. It scans every `.html` / `.md`
+  except README.md and CLAUDE.md, including `news-testing*/`, `_posts/` and `_drafts/` (`_config.yml` does not exclude
+  `news-testing*/`, so those are published). Run it before every commit.
+- **Prices:** none changed; the site states no price anywhere (see the round record).
 
 ### 2026-11-07 — The new coffee link, its QR code and Stripe's buy button (Sudoku repo round 96)
 Branch `sudoku-2.0-launch`; not pushed.
@@ -367,7 +401,7 @@ App Store placeholder was replaced with the real listing.
   eyebrow/heading, `.lead-review`, `.review-reasons` pills) at the same time.
 
 ### 2026-09-01 — Big site-wide emphasis on ratings & reviews
-Reviews are Simply Sudoku's only "advertising" (no ad budget), so the review ask
+Reviews were then Simply Sudoku's main way to be found (it had no paid promotion), so the review ask
 was made unmissable across the whole site.
 
 - **`styles.css`** — new **`.btn-review`** top-bar button (violet gradient + gold

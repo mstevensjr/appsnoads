@@ -257,7 +257,7 @@ img { max-width: 100%; display: block; }
 .review-note { color: #c9bff0; font-size: .9rem; margin-top: 16px; }
 
 /* ---------- review emphasis (top-bar button + amplified band) ---------- */
-/* Reviews are the app's only "advertising" — make the ask unmissable but on-brand. */
+/* Reviews are how most people find the apps — make the ask unmissable but on-brand. */
 .btn-review {
   background: linear-gradient(135deg, var(--violet) 0%, var(--violet-dark) 100%);
   color: #fff; box-shadow: 0 8px 22px rgba(76,29,149,.30);
@@ -446,3 +446,33 @@ figure.shotfig.side.land { width: 340px; }
 
 /* phones under 420 px: the logo alone, so Review, Coffee and the menu fit on the bar (2026-11-06) */
 @media (max-width: 420px) { .brand .wordmark { display: none; } }
+
+/* ---------- review band: one small row of store buttons per app (Sudoku round 106) ---------- */
+.review-apps { display: grid; gap: 20px; max-width: 880px; margin: 26px auto 0; }
+.review-app-name { margin: 0 0 8px; font-weight: 800; font-size: 1.05rem; color: #fff; text-align: left; }
+.review-app-name small { font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #d9c9ff; margin-left: .4rem; }
+.stores-sm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.review-band .stores-sm { margin-top: 0; }
+.stores-sm .store { min-width: 0; padding: .6rem .8rem; gap: .6rem; border-radius: 12px; }
+.stores-sm .store svg { width: 22px; height: 22px; }
+.stores-sm .store .l1 { font-size: .64rem; }
+.stores-sm .store .l2 { font-size: .92rem; }
+.stores-sm .store .soon { font-size: .56rem; padding: 2px 6px; }
+@media (min-width: 760px) { .stores-sm { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- home-page app cards that carry their own store links (Sudoku round 106) ---------- */
+/* The card cannot be one <a> when it holds links, so the "more" link is stretched over the card. */
+.app-card.has-links { position: relative; }
+.app-card.has-links:hover { cursor: pointer; }
+.app-card.has-links a.more { text-decoration: none; }
+.app-card.has-links a.more::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.app-card.has-links:hover a.more { text-decoration: underline; }
+.card-links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.card-store { font-size: .82rem; font-weight: 700; background: var(--ink); color: #fff; border-radius: 999px; padding: 4px 12px; }
+.card-store:hover { text-decoration: none; color: #fff; opacity: .88; }
+.card-store.card-soon { background: #fdf0d9; color: #9a5b00; }
+.review-band .review-app-name { max-width: none; margin: 0 0 8px; }
+.stores-sm .store .l2 { white-space: nowrap; }
+.stores-sm .store.store-soon .l2 { font-size: .88rem; }
+.stores-sm .store .soon { display: none; }
+.review-band p a { color: #ffd68a; font-weight: 700; }
