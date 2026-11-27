@@ -17,6 +17,8 @@ no trackers, no cookies, no third-party fonts — just HTML + one CSS file.
 | `apps/` | App icons for the home-page cards: `sudoku-ana.png` and `sudoku-ana-pro.png` (192, the apps' own launcher icons from the Sudoku repo's `res\android\` and `res\pro\android\`, 2026-11-06), `simply-sudoku.png` (256, from `Sudoku\icon\sudoku_icon_1024.png`), `lexiflux.png` (192, `LexiFlux\docs\icon.png`), `crosswords.png` (256, from `CrossWordsANA\assets\icons\ios\icon_1024.png`), `afm.png` (128, from `AFM\AFileManagerV\AFMV_Icon.ico`). |
 | `guide.html` | User manual — "How to play Simply Sudoku" (v1.7): the start panel, today's puzzle, custom games (Pro), entering numbers, sticky numbers, notes, hints, mistakes, check-when-ready mode, pausing &amp; continue, statistics, settings, themes/board looks, landscape (Pro), privacy, rating &amp; feedback, Free vs Pro, keyboard shortcuts. Linked in the top nav as **Guide**. |
 | `tools/check-links.ps1` | **2026-11-25:** the site's only check - every store link (apps.apple.com, play.google.com, apps.microsoft.com) must be on its allowlist, the old Simply Sudoku listings only in `simple-sudoku.html`. `powershell -NoProfile -File toolseck-links.ps1`; exit 1 prints file:line. |
+| `blocks.html` / `blocks-pro.html` | **2026-11-27:** product pages for **Blocks by ANA** (free) and **Blocks Pro by ANA** (paid once: $5.99 Google Play and Microsoft Store, $6.99 App Store), following `chess.html`'s pattern: page head, "not in the stores yet" callout, what it is (Daily Fit, 300 levels, 33 variants), Free vs Pro (`blocks.html#free`), the newest variants (`blocks-pro.html#variants`), a lightbox gallery from `screenshots/blocks/`, `#get` with SOON buttons for Google Play, the App Store and the Microsoft Store, the no-data band, support. **No Google tag on either page.** Facts from the Blocks repo (`docs\FREE-PRO.md`, `store\android\*\texts`, `Blocks.Variants`). |
+| `screenshots/blocks/` | **2026-11-27:** twelve captures from the Blocks repo's `store\screenshots\` (made by its `tools\make-screenshots.ps1`), each as `<name>.png` (full size, for the lightbox), `<name>-s.png` (360 px wide) and `<name>-l.png` (720 px). 3.8 MB. `apps/blocks.png` / `apps/blocks-pro.png` are the 128-px store icons (`store\android\<ed>\icon\icon-512.png`). |
 | `privacy.html` | Privacy Policy — **required** by Google Play and Apple. |
 | `support.html` | Support / FAQ / contact — used as the app stores' "support URL". |
 | `terms.html` | Terms of Use. |
@@ -134,6 +136,16 @@ active a few weeks for cached pages). Three ways in:
   436 bytes). It decodes to the link above.
 
 ## Recent changes
+
+### 2026-11-27 - Blocks by ANA and Blocks Pro by ANA (Blocks repo R14-2)
+Melvin, 2026-11-26, answering R14-2 in Blocks' `docs\needs-melvin.md`: "Set those up on the appsnoads.com page as with the other apps."
+- **New `blocks.html` and `blocks-pro.html`** (see *Files*); two separate pages for two separate listings, paid-once Pro, no in-app purchases. All six store buttons are **SOON** (`.store-soon` spans, no links): Blocks' R14-1 (the upload key's password, so the AABs are unsigned) and R14-5 (Microsoft Store identity) are still open and no App Store record exists, so no listing is live. When one goes live, turn its span into a link and add the URL to `tools\check-links.ps1`'s allowlist.
+- **`index.html`:** two cards after Sudoku Pro by ANA, *Blocks by ANA* and *Blocks Pro by ANA* (whole-card links like LexiFlux's, "Coming soon", a capture each); the meta description names Blocks.
+- **Nav and footers, every page:** `Apps - Sudoku - Blocks - LexiFlux - ...` (was `Sudoku - LexiFlux`), and a **Blocks** link in each footer's Product column.
+- **`privacy.html`:** new section **9. Blocks by ANA and Blocks Pro by ANA** (`#blocks`: what is stored on the device, no network use at all - the Android build asks only for vibration -, the one Rate and review link, buying Pro, children, the store privacy labels); the intro names the two apps; *Changes* is now 10 and *Contact* 11; last updated 27 November 2026.
+- **`terms.html`:** section 3 adds `#blocks` and `#blocks-pro` paragraphs beside Sudoku's; last updated 27 November 2026.
+- **`support.html`:** a FAQ entry, *What is Blocks by ANA, and when is it coming?*
+- **Merged first:** `site-review-links` (round 106, 22bb2a5) was fast-forwarded into `main`, because `main` still held six old Simply Sudoku links that `check-links.ps1` fails. `sudoku-videos` (the Sudoku videos and the Chess pages) is **not** merged; its privacy section 9 (Chess) will conflict with Blocks' section 9 when it is - renumber Chess to 10 then.
 
 ### 2026-11-25 - Honest ad wording, real rate and review links, every app link checked (Sudoku repo round 106, notes 141)
 Branch `site-review-links` (from `main` b484f0b); not pushed.
